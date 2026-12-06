@@ -1,4 +1,5 @@
-// Node.js 18+. Без зависимостей. Сгенерированный код не выполняется.
+// Node.js 22+. Без зависимостей. Сгенерированный код не выполняется.
+// Ключ можно задать в .env рядом с этим файлом или в окружении терминала.
 // DEEPSEEK_API_KEY=... node agent.js "Реализуй функцию sum(a, b)"
 // ITERATIONS=5 — число циклов (3–5); DEEPSEEK_MODEL — другая модель.
 
@@ -49,6 +50,12 @@ async function callLLM(systemPrompt, userPrompt) {
 }
 
 async function main() {
+  try {
+    require('node:process').loadEnvFile(require('node:path').join(__dirname, '.env'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+
   const task = process.argv.slice(2).join(' ').trim();
   const iterations = Number(process.env.ITERATIONS ?? 3);
 
